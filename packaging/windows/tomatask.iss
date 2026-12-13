@@ -7,17 +7,17 @@
 
 [Setup]
 AppId={{6D1F7A52-3C1B-4E0A-9B7E-5A2C8F1D4E21}
-AppName=Planer
+AppName=Tomatask
 AppVersion={#Version}
 AppPublisher=Miłosz Polinceusz
-AppPublisherURL=https://github.com/neeflez/planer
-DefaultDirName={localappdata}\Programs\Planer
-DefaultGroupName=Planer
+AppPublisherURL=https://github.com/neeflez/tomatask
+DefaultDirName={localappdata}\Programs\Tomatask
+DefaultGroupName=Tomatask
 PrivilegesRequired=lowest
 DisableProgramGroupPage=yes
-OutputBaseFilename=Planer-setup-x64
-SetupIconFile=planer.ico
-UninstallDisplayIcon={app}\planer.exe
+OutputBaseFilename=Tomatask-setup-x64
+SetupIconFile=tomatask.ico
+UninstallDisplayIcon={app}\tomatask.exe
 Compression=lzma2
 SolidCompression=yes
 WizardStyle=modern
@@ -27,11 +27,11 @@ ArchitecturesInstallIn64BitMode=x64compatible
 Source: "{#SourceDir}\*"; DestDir: "{app}"; Flags: recursesubdirs ignoreversion
 
 [Icons]
-Name: "{group}\Planer"; Filename: "{app}\planer.exe"
-Name: "{autodesktop}\Planer"; Filename: "{app}\planer.exe"; Tasks: desktopicon
+Name: "{group}\Tomatask"; Filename: "{app}\tomatask.exe"
+Name: "{autodesktop}\Tomatask"; Filename: "{app}\tomatask.exe"; Tasks: desktopicon
 
 [Tasks]
 Name: "desktopicon"; Description: "Create a desktop shortcut"; Flags: unchecked
 
 [Run]
-Filename: "{app}\planer.exe"; Description: "Start Planer"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\tomatask.exe"; Description: "Start Tomatask"; Flags: nowait postinstall skipifsilent

@@ -1,4 +1,4 @@
-pkgname=planer
+pkgname=tomatask
 pkgver=0.1.0
 pkgrel=1
 pkgdesc='Calendar, tasks and a pomodoro timer in one window'
@@ -17,8 +17,8 @@ build() {
 
 package() {
   cd "$startdir/.."
-  install -Dm755 build/planer "$pkgdir/usr/bin/planer"
+  install -Dm755 build/tomatask "$pkgdir/usr/bin/tomatask"
   install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
-  install -Dm644 src/icons/planer.svg "$pkgdir/usr/share/icons/hicolor/scalable/apps/planer.svg"
-  install -Dm644 "$startdir/planer.desktop" "$pkgdir/usr/share/applications/planer.desktop"
+  install -Dm644 src/icons/tomatask.svg "$pkgdir/usr/share/icons/hicolor/scalable/apps/tomatask.svg"
+  install -Dm644 "$startdir/tomatask.desktop" "$pkgdir/usr/share/applications/tomatask.desktop"
 }

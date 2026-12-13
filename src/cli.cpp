@@ -10,6 +10,7 @@
 #include <QJsonObject>
 #include <QTextStream>
 
+#include "hooks.h"
 #include "pomodoro.h"
 #include "taskstore.h"
 
@@ -43,11 +44,12 @@ QString valueOf(QStringList &args, const QString &flag) {
 
 int usage() {
     out(tr("Usage:\n"
-           "  planer                      open the window\n"
-           "  planer add <text> [--date <day>]\n"
-           "  planer list [--date <day>] [--json]\n"
-           "  planer done <id>\n"
-           "  planer status               one line of JSON for the Omarchy bar\n"
+           "  tomatask                      open the window\n"
+           "  tomatask add <text> [--date <day>]\n"
+           "  tomatask list [--date <day> | --all] [--json]\n"
+           "  tomatask done <id>\n"
+           "  tomatask status               one line of JSON for the Omarchy bar\n"
+           "  tomatask smoke [--screenshot <png>] [--tasks <json>] [--lang <code>]\n"
            "\n"
            "<day> is today, tomorrow, none or yyyy-MM-dd (default: today)."));
     return 0;
@@ -91,7 +93,7 @@ int status() {
     } else {
         line["text"] = open > 0 ? IconTasks + " " + QString::number(open) : IconTasks;
     }
-    line["tooltip"] = tooltip + "\n" + tr("Click: open Planer");
+    line["tooltip"] = tooltip + "\n" + tr("Click: open Tomatask");
     out(QString::fromUtf8(QJsonDocument(line).toJson(QJsonDocument::Compact)));
     return 0;
 }
@@ -121,6 +123,7 @@ int runCli(const QStringList &arguments) {
     if (command == "status")
         return status();
 
+    const bool all = args.removeAll("--all") > 0;
     if (command == "add" || command == "list") {
         const QString day = parseDay(valueOf(args, "--date"));
         if (day.isNull()) {
@@ -132,6 +135,7 @@ int runCli(const QStringList &arguments) {
             err(store.error());
             return 1;
         }
+        QObject::connect(&store, &TaskStore::taskAdded, [](const QVariantMap &task) { Hooks::run("task-added", task); });
         if (command == "add") {
             const QString id = store.add(args.join(' '), day);
             if (id.isEmpty() || !store.error().isEmpty()) {
@@ -144,7 +148,13 @@ int runCli(const QStringList &arguments) {
                 out(tr("Added %1").arg(id));
             return 0;
         }
-        const QVariantList tasks = store.tasksFor(day);
+        QVariantList tasks;
+        if (all) {
+            for (const auto &value : store.tasks())
+                tasks.append(value.toObject().toVariantMap());
+        } else {
+            tasks = store.tasksFor(day);
+        }
         if (json) {
             out(QString::fromUtf8(QJsonDocument(QJsonArray::fromVariantList(tasks)).toJson(QJsonDocument::Compact)));
         } else {
@@ -163,6 +173,7 @@ int runCli(const QStringList &arguments) {
             err(tr("No task with that id."));
             return 1;
         }
+        QObject::connect(&store, &TaskStore::taskDone, [](const QVariantMap &task) { Hooks::run("task-done", task); });
         store.setDone(args.first(), true);
         if (!store.error().isEmpty()) {
             err(store.error());

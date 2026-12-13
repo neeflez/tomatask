@@ -1,26 +1,27 @@
 <h1 align="center">
-  <img src="src/icons/planer.svg" width="72" alt=""><br>
-  Planer
+  <img src="src/icons/tomatask.svg" width="72" alt=""><br>
+  Tomatask
 </h1>
 
 <p align="center">
   <b>A simple calendar, to-do list and pomodoro timer in one window.</b><br>
-  Keyboard-first, offline, no account. Linux, Windows and macOS, and made to feel native on <a href="https://omarchy.org">Omarchy</a>.
+  Keyboard-first, offline, no account. Small enough to read, and built for you or your AI agent to reshape.<br>
+  Linux, Windows and macOS, and made to feel native on <a href="https://omarchy.org">Omarchy</a>.
 </p>
 
 <p align="center">
-  <a href="https://github.com/neeflez/planer/releases/latest"><img src="https://img.shields.io/github/v/release/neeflez/planer?label=download" alt="Latest release"></a>
-  <a href="https://github.com/neeflez/planer/actions/workflows/build.yml"><img src="https://github.com/neeflez/planer/actions/workflows/build.yml/badge.svg" alt="Build"></a>
+  <a href="https://github.com/neeflez/tomatask/releases/latest"><img src="https://img.shields.io/github/v/release/neeflez/tomatask?label=download" alt="Latest release"></a>
+  <a href="https://github.com/neeflez/tomatask/actions/workflows/build.yml"><img src="https://github.com/neeflez/tomatask/actions/workflows/build.yml/badge.svg" alt="Build"></a>
   <img src="https://img.shields.io/badge/platforms-Linux%20%7C%20Windows%20%7C%20macOS-555" alt="Linux, Windows, macOS">
-  <a href="LICENSE"><img src="https://img.shields.io/github/license/neeflez/planer" alt="MIT license"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/neeflez/tomatask" alt="MIT license"></a>
 </p>
 
-![Planer: a month calendar, today's tasks and a running pomodoro timer](docs/screenshot.png)
+![Tomatask: a month calendar, today's tasks and a running pomodoro timer](docs/screenshot.png)
 
-## Why Planer
+## Why Tomatask
 
 Most productivity apps want to be your whole system: projects, tags, sync,
-integrations, statistics. Planer does three things and stops:
+integrations, statistics. Tomatask does three things and stops:
 
 - **Calendar.** A month view. A dot marks a day with open tasks.
 - **Tasks.** Type what you need to do and press Enter. It lands on the day you
@@ -32,23 +33,53 @@ integrations, statistics. Planer does three things and stops:
 That's it. It opens instantly, works with the keyboard alone, keeps everything
 in one plain JSON file on your computer, and never asks you to sign in.
 
+## Make it yours
+
+Tomatask is small on purpose, and built to be changed. About 2,500 lines of
+C++ and QML, a test suite, an offscreen screenshot command and an
+[`AGENTS.md`](AGENTS.md) map with step-by-step recipes, so a coding agent
+(Claude Code, Codex, Cursor, Copilot…) can reshape it for you in minutes.
+Fork it, open it in your agent and ask for what you miss:
+
+- *"Add recurring tasks: daily, weekly, on weekdays."*
+- *"Add a notes field to tasks and show it when I press Enter."*
+- *"Add a week view next to the month."*
+- *"Sync my tasks with my CalDAV calendar through a hook."*
+- *"Translate it to German."*
+
+Each recipe tells the agent where the change goes, how to keep your data
+compatible and how to check the result: `bin/test` and
+`tomatask smoke --screenshot out.png`.
+
+You don't even need to touch the code for many things. **Hooks** run your own
+scripts when something happens:
+
+```sh
+# ~/.config/tomatask/hooks/focus-done  (chmod +x)
+#!/bin/sh
+echo "$(date -Is) $TOMATASK_TASK_TITLE" >> ~/focus-log.txt
+```
+
+Events: `task-added`, `task-done`, `focus-done`, `break-done`; the task comes
+in `TOMATASK_TASK_ID`, `TOMATASK_TASK_TITLE` and `TOMATASK_TASK_DATE`.
+
 ## Install
 
 | System | How |
 | --- | --- |
-| **Linux** (any 64-bit distro) | `curl -fsSL https://raw.githubusercontent.com/neeflez/planer/main/install.sh \| sh` |
-| **Omarchy / Arch** | Build the native package: `git clone https://github.com/neeflez/planer && cd planer && bin/install` |
-| **Windows 10/11** | Download [`Planer-setup-x64.exe`](https://github.com/neeflez/planer/releases/latest/download/Planer-setup-x64.exe) and run it. No admin rights needed. |
-| **macOS 12+** (Apple Silicon and Intel) | Download [`Planer-macos.dmg`](https://github.com/neeflez/planer/releases/latest/download/Planer-macos.dmg) and drag Planer to Applications. |
+| **Linux** (any 64-bit distro) | `curl -fsSL https://raw.githubusercontent.com/neeflez/tomatask/main/install.sh \| sh` |
+| **Omarchy / Arch** | Build the native package: `git clone https://github.com/neeflez/tomatask && cd tomatask && bin/install` |
+| **Windows 10/11** | Download [`Tomatask-setup-x64.exe`](https://github.com/neeflez/tomatask/releases/latest/download/Tomatask-setup-x64.exe) and run it. No admin rights needed. |
+| **macOS 12+** (Apple Silicon and Intel) | Download [`Tomatask-macos.dmg`](https://github.com/neeflez/tomatask/releases/latest/download/Tomatask-macos.dmg) and drag Tomatask to Applications. |
 
-The Linux script installs for your user only (no root) and adds Planer to your
+The Linux script installs for your user only (no root) and adds Tomatask to your
 app launcher. Remove it with `sh install.sh --uninstall`. You can also grab
-the [AppImage](https://github.com/neeflez/planer/releases/latest/download/Planer-x86_64.AppImage)
-or a [portable Windows zip](https://github.com/neeflez/planer/releases/latest/download/Planer-windows-x64.zip).
+the [AppImage](https://github.com/neeflez/tomatask/releases/latest/download/Tomatask-x86_64.AppImage)
+or a [portable Windows zip](https://github.com/neeflez/tomatask/releases/latest/download/Tomatask-windows-x64.zip).
 
 The builds are not signed yet, so the first launch needs one extra click:
-on Windows choose **More info → Run anyway**; on macOS right-click Planer,
-choose **Open**, or run `xattr -dr com.apple.quarantine /Applications/Planer.app`.
+on Windows choose **More info → Run anyway**; on macOS right-click Tomatask,
+choose **Open**, or run `xattr -dr com.apple.quarantine /Applications/Tomatask.app`.
 
 ## Keyboard
 
@@ -76,7 +107,7 @@ Everything works without the mouse. Press `?` in the app to see this list.
 
 ## On Omarchy
 
-Planer is built the way Omarchy's own apps are (Qt Quick, one window, one
+Tomatask is built the way Omarchy's own apps are (Qt Quick, one window, one
 job), and it fits in without setup:
 
 - **It follows your theme.** The accent colour comes from the current Omarchy
@@ -87,10 +118,10 @@ job), and it fits in without setup:
 - **It sits in your bar.** Add this to `bar.layout` in
   `~/.config/omarchy/shell.json` (for example in `centerEnd`). It shows how
   many tasks are left today, and the countdown while the timer runs. A click
-  opens Planer.
+  opens Tomatask.
 
 ```json
-{ "id": "planer", "type": "command", "exec": "planer status", "onClick": "planer", "interval": 1 }
+{ "id": "tomatask", "type": "command", "exec": "tomatask status", "onClick": "tomatask", "interval": 1 }
 ```
 
 ![The same window in four Omarchy theme accents](docs/themes.png)
@@ -98,10 +129,10 @@ job), and it fits in without setup:
 ## Command line
 
 ```sh
-planer add "Write the report" --date tomorrow   # today, tomorrow, none or YYYY-MM-DD
-planer list --json                              # today's tasks
-planer done <id>
-planer status                                   # one line of JSON for a status bar
+tomatask add "Write the report" --date tomorrow   # today, tomorrow, none or YYYY-MM-DD
+tomatask list --json                              # today's tasks (--all for everything)
+tomatask done <id>
+tomatask status                                   # one line of JSON for a status bar
 ```
 
 Scripts and AI agents can use these to add or read tasks while the window is
@@ -113,21 +144,22 @@ Tasks live in one JSON file, saved after every change:
 
 | System | File |
 | --- | --- |
-| Linux | `~/.local/share/planer/tasks.json` |
-| Windows | `%LOCALAPPDATA%\planer\tasks.json` |
-| macOS | `~/Library/Application Support/planer/tasks.json` |
+| Linux | `~/.local/share/tomatask/tasks.json` |
+| Windows | `%LOCALAPPDATA%\tomatask\tasks.json` |
+| macOS | `~/Library/Application Support/tomatask/tasks.json` |
 
-Settings are in `planer.conf` in your config folder (`~/.config/planer/` on
-Linux). Nothing is ever sent anywhere.
+Settings are in `tomatask.conf` in your config folder (`~/.config/tomatask/` on
+Linux). Nothing is ever sent anywhere. The format is documented in
+[`AGENTS.md`](AGENTS.md#data), so your own scripts can read it too.
 
 ## Similar apps
 
-If Planer is too small for you, these do more:
+If Tomatask is too small for you, these do more:
 [Super Productivity](https://github.com/johannesjo/super-productivity) (tasks,
 time tracking, integrations), [Planify](https://github.com/alainm23/planify)
 (GTK to-do list with Todoist and CalDAV sync),
 [Pomatez](https://github.com/zidoro/pomatez) and
-[Solanum](https://gitlab.gnome.org/World/Solanum) (pomodoro only). Planer is
+[Solanum](https://gitlab.gnome.org/World/Solanum) (pomodoro only). Tomatask is
 for when you want the calendar, the list and the timer together, and nothing
 else.
 
@@ -136,13 +168,13 @@ else.
 You need Qt 6.6 or newer (base, declarative, svg) and a C++17 compiler.
 
 ```sh
-bin/build     # → build/planer
+bin/build     # → build/tomatask
 bin/test      # backend tests, offscreen
 bin/install   # Arch/Omarchy: build and install the package
 ```
 
 Translations are flat JSON files in [`src/i18n/`](src/i18n), keyed by the
-English text. Planer speaks English and [Polish](docs/screenshot-pl.png); adding a language is one new
+English text. Tomatask speaks English and [Polish](docs/screenshot-pl.png); adding a language is one new
 file. Pull requests are welcome.
 
 ## License

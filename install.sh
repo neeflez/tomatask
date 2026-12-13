@@ -1,22 +1,22 @@
 #!/bin/sh
-# Installs Planer for the current user on any 64-bit Linux, without root:
-#   curl -fsSL https://raw.githubusercontent.com/neeflez/planer/main/install.sh | sh
+# Installs Tomatask for the current user on any 64-bit Linux, without root:
+#   curl -fsSL https://raw.githubusercontent.com/neeflez/tomatask/main/install.sh | sh
 # Uninstall with: sh install.sh --uninstall
 #
 # The AppImage is unpacked rather than run as-is, so it needs no FUSE and
 # starts faster.
 set -eu
 
-REPO="neeflez/planer"
+REPO="neeflez/tomatask"
 DATA="${XDG_DATA_HOME:-$HOME/.local/share}"
-APP="$DATA/planer/app"
+APP="$DATA/tomatask/app"
 BIN="$HOME/.local/bin"
-DESKTOP="$DATA/applications/planer.desktop"
-ICON="$DATA/icons/hicolor/scalable/apps/planer.svg"
+DESKTOP="$DATA/applications/tomatask.desktop"
+ICON="$DATA/icons/hicolor/scalable/apps/tomatask.svg"
 
 if [ "${1:-}" = "--uninstall" ]; then
-  rm -rf "$APP" "$BIN/planer" "$DESKTOP" "$ICON"
-  echo "Planer removed. Your tasks are still in $DATA/planer/tasks.json."
+  rm -rf "$APP" "$BIN/tomatask" "$DESKTOP" "$ICON"
+  echo "Tomatask removed. Your tasks are still in $DATA/tomatask/tasks.json."
   exit 0
 fi
 
@@ -33,18 +33,18 @@ fetch() {
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 
-echo "Downloading Planer..."
-fetch "https://github.com/$REPO/releases/latest/download/Planer-x86_64.AppImage" "$TMP/Planer.AppImage"
-chmod +x "$TMP/Planer.AppImage"
-(cd "$TMP" && ./Planer.AppImage --appimage-extract >/dev/null)
+echo "Downloading Tomatask..."
+fetch "https://github.com/$REPO/releases/latest/download/Tomatask-x86_64.AppImage" "$TMP/Tomatask.AppImage"
+chmod +x "$TMP/Tomatask.AppImage"
+(cd "$TMP" && ./Tomatask.AppImage --appimage-extract >/dev/null)
 
 rm -rf "$APP"
 mkdir -p "$(dirname "$APP")" "$BIN" "$(dirname "$DESKTOP")" "$(dirname "$ICON")"
 mv "$TMP/squashfs-root" "$APP"
-ln -sf "$APP/AppRun" "$BIN/planer"
-cp "$APP/usr/share/icons/hicolor/scalable/apps/planer.svg" "$ICON"
-sed "s|^Exec=.*|Exec=$BIN/planer|" "$APP/usr/share/applications/planer.desktop" > "$DESKTOP"
+ln -sf "$APP/AppRun" "$BIN/tomatask"
+cp "$APP/usr/share/icons/hicolor/scalable/apps/tomatask.svg" "$ICON"
+sed "s|^Exec=.*|Exec=$BIN/tomatask|" "$APP/usr/share/applications/tomatask.desktop" > "$DESKTOP"
 command -v update-desktop-database >/dev/null 2>&1 && update-desktop-database "$(dirname "$DESKTOP")" >/dev/null 2>&1 || true
 
-echo "Planer is installed. Open it from your app launcher, or run: planer"
+echo "Tomatask is installed. Open it from your app launcher, or run: tomatask"
 case ":$PATH:" in *":$BIN:"*) ;; *) echo "Note: $BIN is not on your PATH, so use the launcher or the full path." ;; esac

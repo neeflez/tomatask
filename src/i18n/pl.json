@@ -1,6 +1,6 @@
 {
   "The timer is running": "Timer jest włączony",
-  "Close Planer and stop the timer?": "Zamknąć Planer i zatrzymać timer?",
+  "Close Tomatask and stop the timer?": "Zamknąć Tomatask i zatrzymać timer?",
   "Previous month (PgUp)": "Poprzedni miesiąc (PgUp)",
   "Next month (PgDn)": "Następny miesiąc (PgDn)",
   "%n pomodoro(s) done": {
@@ -99,15 +99,15 @@
     "other": "%n zadania na dziś"
   },
   "(paused)": "(pauza)",
-  "Click: open Planer": "Klik: otwórz Planer",
+  "Click: open Tomatask": "Klik: otwórz Tomatask",
   "Unknown day; use today, tomorrow, none or yyyy-MM-dd.": "Nieznany dzień; użyj today, tomorrow, none albo rrrr-MM-dd.",
   "Nothing to add.": "Nie ma czego dodać.",
   "Added %1": "Dodano %1",
   "No task with that id.": "Nie ma zadania o takim id.",
   "Unknown command: %1": "Nieznana komenda: %1",
-  "Usage:\n  planer                      open the window\n  planer add <text> [--date <day>]\n  planer list [--date <day>] [--json]\n  planer done <id>\n  planer status               one line of JSON for the Omarchy bar\n\n<day> is today, tomorrow, none or yyyy-MM-dd (default: today).": "Użycie:\n  planer                      otwiera okno\n  planer add <tekst> [--date <dzień>]\n  planer list [--date <dzień>] [--json]\n  planer done <id>\n  planer status               jedna linia JSON dla paska Omarchy\n\n<dzień> to today/dziś, tomorrow/jutro, none albo rrrr-MM-dd (domyślnie dziś).",
   "Language": "Język",
   "Automatic": "Automatycznie",
   "Settings": "Ustawienia",
-  "Settings (,)": "Ustawienia (,)"
+  "Settings (,)": "Ustawienia (,)",
+  "Usage:\n  tomatask                      open the window\n  tomatask add <text> [--date <day>]\n  tomatask list [--date <day> | --all] [--json]\n  tomatask done <id>\n  tomatask status               one line of JSON for the Omarchy bar\n  tomatask smoke [--screenshot <png>] [--tasks <json>] [--lang <code>]\n\n<day> is today, tomorrow, none or yyyy-MM-dd (default: today).": "Użycie:\n  tomatask                      otwiera okno\n  tomatask add <tekst> [--date <dzień>]\n  tomatask list [--date <dzień> | --all] [--json]\n  tomatask done <id>\n  tomatask status               jedna linia JSON dla paska Omarchy\n  tomatask smoke [--screenshot <png>] [--tasks <json>] [--lang <kod>]\n\n<dzień> to today/dziś, tomorrow/jutro, none albo rrrr-MM-dd (domyślnie dziś)."
 }

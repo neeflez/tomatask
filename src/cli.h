@@ -3,7 +3,7 @@
 #include <QStringList>
 
 // Commands that need no window, for the Omarchy bar, a terminal or an agent:
-// planer add, list, done and status. Returns the exit code, or -1 when the
+// tomatask add, list, done and status. Returns the exit code, or -1 when the
 // arguments ask for the window instead.
 int runCli(const QStringList &arguments);
 

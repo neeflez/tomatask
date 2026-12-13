@@ -1,12 +1,12 @@
 # Maintainer: Miłosz Polinceusz
-# Builds Planer from a release against the system's Qt, the way Arch and
+# Builds Tomatask from a release against the system's Qt, the way Arch and
 # Omarchy expect. bin/install in the repository builds the working copy instead.
-pkgname=planer
+pkgname=tomatask
 pkgver=0.1.0
 pkgrel=1
 pkgdesc='A simple calendar, to-do list and pomodoro timer in one window'
 arch=('x86_64' 'aarch64')
-url='https://github.com/neeflez/planer'
+url='https://github.com/neeflez/tomatask'
 license=('MIT')
 depends=('qt6-base' 'qt6-declarative' 'qt6-svg' 'qt6-wayland' 'libnotify')
 optdepends=('pipewire: sound at the end of a session')
@@ -26,8 +26,8 @@ check() {
 
 package() {
   cd "$pkgname-$pkgver"
-  install -Dm755 build/planer "$pkgdir/usr/bin/planer"
+  install -Dm755 build/tomatask "$pkgdir/usr/bin/tomatask"
   install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
-  install -Dm644 src/icons/planer.svg "$pkgdir/usr/share/icons/hicolor/scalable/apps/planer.svg"
-  install -Dm644 pkgbuild/planer.desktop "$pkgdir/usr/share/applications/planer.desktop"
+  install -Dm644 src/icons/tomatask.svg "$pkgdir/usr/share/icons/hicolor/scalable/apps/tomatask.svg"
+  install -Dm644 pkgbuild/tomatask.desktop "$pkgdir/usr/share/applications/tomatask.desktop"
 }

@@ -14,7 +14,7 @@
 
 namespace {
 QString defaultSettingsPath() {
-    return QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation) + "/planer/planer.conf";
+    return QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation) + "/tomatask/tomatask.conf";
 }
 }
 
@@ -36,7 +36,7 @@ Pomodoro::Pomodoro(const QString &settingsPath, const QString &statePath, bool n
 
 QString Pomodoro::defaultStatePath() {
     const QString runtime = QStandardPaths::writableLocation(QStandardPaths::RuntimeLocation);
-    return (runtime.isEmpty() ? QDir::tempPath() : runtime) + "/planer/pomodoro.json";
+    return (runtime.isEmpty() ? QDir::tempPath() : runtime) + "/tomatask/pomodoro.json";
 }
 
 int Pomodoro::minutesFor(const QString &phase) const {
@@ -144,6 +144,7 @@ void Pomodoro::advance(bool counted) {
             notifyDesktop(tr("Focus done"), m_phase == "long" ? tr("Time for a long break (%1 min).").arg(m_long)
                                                               : tr("Time for a short break (%1 min).").arg(m_short));
         } else {
+            emit breakCompleted();
             notifyDesktop(tr("Break over"), tr("Back to work (%1 min).").arg(m_focus));
         }
     }
@@ -198,7 +199,7 @@ void Pomodoro::notifyDesktop(const QString &title, const QString &body) {
     if (!m_notify)
         return;
     const QString notifySend = QStandardPaths::findExecutable("notify-send");
-    const bool notified = !notifySend.isEmpty() && QProcess::startDetached(notifySend, {"-a", "Planer", "-i", "planer", title, body});
+    const bool notified = !notifySend.isEmpty() && QProcess::startDetached(notifySend, {"-a", "Tomatask", "-i", "tomatask", title, body});
     // Off by default: sound is opt-in, never a surprise.
     if (m_sound && soundAvailable())
         QProcess::startDetached(player(), {Chime});

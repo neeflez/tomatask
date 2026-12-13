@@ -8,6 +8,6 @@ ROOT="$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)"
 mkdir -p "$ROOT/build/tests"
 cd "$ROOT/build/tests"
 
-"$QMAKE" "$ROOT/tests/planer_tests.pro"
+"$QMAKE" "$ROOT/tests/tomatask_tests.pro"
 make -j"$(nproc)"
-QT_QPA_PLATFORM=offscreen ./planer_tests
+QT_QPA_PLATFORM=offscreen ./tomatask_tests

@@ -10,7 +10,7 @@ ApplicationWindow {
     minimumWidth: 860
     minimumHeight: 600
     visible: true
-    title: "Planer"
+    title: "Tomatask"
     color: Colors.window
 
     Material.theme: Material.Dark
@@ -177,7 +177,7 @@ ApplicationWindow {
     PlainDialog {
         id: quitDialog
         title: qsTr("The timer is running")
-        Label { text: qsTr("Close Planer and stop the timer?"); color: Colors.text }
+        Label { text: qsTr("Close Tomatask and stop the timer?"); color: Colors.text }
         standardButtons: Dialog.Yes | Dialog.Cancel
         onAccepted: { win.quitConfirmed = true; Qt.quit() }
         onClosed: win.leaveInput()

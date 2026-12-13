@@ -12,7 +12,7 @@
 // The task list: every task is a title, an optional day (yyyy-MM-dd), a done
 // flag and how many pomodoros went into it. The list lives in one JSON file,
 // saved after every change, so nothing is ever left unsaved. The file is
-// watched as well, because `planer add` from a terminal or an agent writes the
+// watched as well, because `tomatask add` from a terminal or an agent writes the
 // same file while the window is open.
 class TaskStore : public QObject {
     Q_OBJECT
@@ -57,6 +57,9 @@ public:
 signals:
     void changed();
     void errorChanged();
+    // For hooks: a task was added, or ticked off.
+    void taskAdded(const QVariantMap &task);
+    void taskDone(const QVariantMap &task);
 
 private:
     int indexOf(const QString &id) const;

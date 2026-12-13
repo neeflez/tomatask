@@ -1,4 +1,4 @@
-// planer — a month calendar, a task list and a pomodoro timer in one window.
+// tomatask — a month calendar, a task list and a pomodoro timer in one window.
 
 #include <QDir>
 #include <QFile>
@@ -23,6 +23,7 @@
 #endif
 
 #include "cli.h"
+#include "hooks.h"
 #include "pomodoro.h"
 #include "taskstore.h"
 #include "theme.h"
@@ -34,14 +35,14 @@ static QString socketName() {
     QString user = qEnvironmentVariable("USER");
     if (user.isEmpty())
         user = qEnvironmentVariable("USERNAME");
-    return QString("planer-%1").arg(user);
+    return QString("tomatask-%1").arg(user);
 }
 
 static QString settingsPath() {
-    return QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation) + "/planer/planer.conf";
+    return QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation) + "/tomatask/tomatask.conf";
 }
 
-// The language comes from, in order: Planer's own setting, the one picked in
+// The language comes from, in order: Tomatask's own setting, the one picked in
 // Omarchy, and the system's.
 static void setUpLanguage(Translator &translator) {
     QSettings settings(settingsPath(), QSettings::IniFormat);
@@ -55,7 +56,7 @@ int main(int argc, char *argv[]) {
     const QString command = arguments.value(1);
 
     if (command == "--version" || command == "version") {
-        printf("planer %s\n", Version);
+        printf("tomatask %s\n", Version);
         return 0;
     }
 
@@ -63,34 +64,41 @@ int main(int argc, char *argv[]) {
     if (!command.isEmpty() && command != "open" && command != "smoke") {
 #ifdef Q_OS_WIN
         // A Windows GUI program has no console; borrow the terminal it was
-        // started from, so planer list prints where it was typed.
+        // started from, so tomatask list prints where it was typed.
         if (AttachConsole(ATTACH_PARENT_PROCESS)) {
             freopen("CONOUT$", "w", stdout);
             freopen("CONOUT$", "w", stderr);
         }
 #endif
         QCoreApplication app(argc, argv);
-        app.setApplicationName("planer");
+        app.setApplicationName("tomatask");
         Translator translator({}, ":/i18n", nullptr, Translator::systemLanguage());
         setUpLanguage(translator);
         app.installTranslator(&translator);
         return runCli(arguments);
     }
 
-    // `planer smoke` loads the whole window offscreen and exits: the release
-    // builds run it to prove that every QML module made it into the package.
+    // `tomatask smoke` loads the whole window offscreen and exits: the release
+    // builds run it to prove that every QML module made it into the package,
+    // and an agent changing the UI uses it to see the result:
+    //   tomatask smoke --screenshot out.png [--tasks tasks.json] [--lang en]
     const bool smoke = command == "smoke";
+    auto option = [&arguments](const QString &name) {
+        const int i = arguments.indexOf(name);
+        return i > 0 && i + 1 < arguments.size() ? arguments.at(i + 1) : QString();
+    };
+    const QString screenshot = smoke ? option("--screenshot") : QString();
     if (smoke)
         qputenv("QT_QPA_PLATFORM", "offscreen");
 
     QGuiApplication app(argc, argv);
-    app.setApplicationName("planer");
+    app.setApplicationName("tomatask");
     app.setApplicationVersion(Version);
 
-    // Matches the window to planer.desktop, so the compositor (Wayland app_id)
+    // Matches the window to tomatask.desktop, so the compositor (Wayland app_id)
     // and the launcher pick up the installed icon.
-    app.setDesktopFileName("planer");
-    app.setWindowIcon(QIcon::fromTheme("planer", QIcon(":/icons/planer.svg")));
+    app.setDesktopFileName("tomatask");
+    app.setWindowIcon(QIcon::fromTheme("tomatask", QIcon(":/icons/tomatask.svg")));
 
     // One window only: two would run two timers. A second launch, from the
     // launcher or the bar, brings the open window forward instead.
@@ -113,16 +121,31 @@ int main(int argc, char *argv[]) {
     // re-evaluated when the language changes.
     Translator translator({}, ":/i18n", nullptr, Translator::systemLanguage());
     setUpLanguage(translator);
+    if (smoke && !option("--lang").isEmpty())
+        translator.setOverride(option("--lang"));
     app.installTranslator(&translator);
-    QObject::connect(&translator, &Translator::changed, [&translator] {
+    if (!smoke) QObject::connect(&translator, &Translator::changed, [&translator] {
         QSettings settings(settingsPath(), QSettings::IniFormat);
         settings.setValue("general/language", translator.override());
     });
 
-    const QString scratch = smoke ? QDir::tempPath() + "/planer-smoke-" + QString::number(app.applicationPid()) : QString();
+    const QString scratch = smoke ? QDir::tempPath() + "/tomatask-smoke-" + QString::number(app.applicationPid()) : QString();
+    if (smoke) {
+        QDir().mkpath(scratch);
+        if (!option("--tasks").isEmpty())
+            QFile::copy(option("--tasks"), scratch + "/tasks.json");
+    }
     Theme theme;
     TaskStore store(smoke ? scratch + "/tasks.json" : QString());
-    Pomodoro pomodoro(smoke ? scratch + "/planer.conf" : QString(), smoke ? QString() : Pomodoro::defaultStatePath(), !smoke);
+    Pomodoro pomodoro(smoke ? scratch + "/tomatask.conf" : QString(), smoke ? QString() : Pomodoro::defaultStatePath(), !smoke);
+
+    // User hooks; never in a smoke run, which must not touch anything real.
+    if (!smoke) {
+        QObject::connect(&store, &TaskStore::taskAdded, [](const QVariantMap &task) { Hooks::run("task-added", task); });
+        QObject::connect(&store, &TaskStore::taskDone, [](const QVariantMap &task) { Hooks::run("task-done", task); });
+        QObject::connect(&pomodoro, &Pomodoro::focusCompleted, [&store](const QString &id) { Hooks::run("focus-done", store.task(id)); });
+        QObject::connect(&pomodoro, &Pomodoro::breakCompleted, [] { Hooks::run("break-done"); });
+    }
 
     QQmlApplicationEngine engine;
     QObject::connect(&translator, &Translator::changed, &engine, &QQmlEngine::retranslate);
@@ -137,8 +160,16 @@ int main(int argc, char *argv[]) {
 
     if (smoke) {
         QTimer::singleShot(1500, &app, [&] {
+            if (!screenshot.isEmpty()) {
+                auto *window = qobject_cast<QQuickWindow *>(engine.rootObjects().first());
+                if (!window->grabWindow().save(screenshot)) {
+                    fprintf(stderr, "Cannot write %s\n", qPrintable(screenshot));
+                    app.exit(1);
+                    return;
+                }
+            }
             QDir(scratch).removeRecursively();
-            printf("planer %s: window loaded\n", Version);
+            printf("tomatask %s: window loaded\n", Version);
             app.exit(0);
         });
         return app.exec();
@@ -154,7 +185,7 @@ int main(int argc, char *argv[]) {
         }
         // Wayland lets no app take focus on its own; Hyprland can give it.
         if (!qEnvironmentVariableIsEmpty("HYPRLAND_INSTANCE_SIGNATURE"))
-            QProcess::startDetached("hyprctl", {"dispatch", "focuswindow", "class:^(planer)$"});
+            QProcess::startDetached("hyprctl", {"dispatch", "focuswindow", "class:^(tomatask)$"});
     });
 
     // The bar file must not claim a timer once the window is gone.

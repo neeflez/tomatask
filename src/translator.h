@@ -16,7 +16,7 @@
 class Translator : public QTranslator {
     Q_OBJECT
     Q_PROPERTY(QString language READ language NOTIFY changed)
-    // A language picked in Planer itself; empty follows Omarchy, then the system.
+    // A language picked in Tomatask itself; empty follows Omarchy, then the system.
     Q_PROPERTY(QString override READ override WRITE setOverride NOTIFY changed)
 
 public:

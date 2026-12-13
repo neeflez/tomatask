@@ -8,7 +8,7 @@
 // The pomodoro timer: focus, then a short break, and a long break after every
 // few focus sessions. It counts down to a fixed end time rather than counting
 // ticks, so a busy or suspended machine does not stretch a session. Its state
-// is written to a small file that `planer status` reads for the Omarchy bar.
+// is written to a small file that `tomatask status` reads for the Omarchy bar.
 class Pomodoro : public QObject {
     Q_OBJECT
     Q_PROPERTY(QString phase READ phase NOTIFY changed)
@@ -76,6 +76,7 @@ signals:
     void tick();
     void settingsChanged();
     void focusCompleted(const QString &taskId);
+    void breakCompleted();
     // A phase ended; the window shows it, and takes the user's attention
     // itself where there is no notification daemon to do it.
     void alert(const QString &title, const QString &body, bool desktopNotified);

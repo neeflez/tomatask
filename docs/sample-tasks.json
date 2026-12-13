@@ -1,0 +1,79 @@
+{
+    "tasks": [
+        {
+            "created": "2026-12-13T13:38:12",
+            "date": "2026-12-12",
+            "done": false,
+            "id": "daaf8263",
+            "pomodoros": 0,
+            "title": "Reply to client emails"
+        },
+        {
+            "created": "2026-12-13T13:38:12",
+            "date": "2026-12-13",
+            "done": false,
+            "id": "f985a4f9",
+            "pomodoros": 2,
+            "title": "Write the quarterly report"
+        },
+        {
+            "created": "2026-12-13T13:38:12",
+            "date": "2026-12-13",
+            "done": false,
+            "id": "353fcb60",
+            "pomodoros": 0,
+            "title": "Review pull requests"
+        },
+        {
+            "created": "2026-12-13T13:38:12",
+            "date": "2026-12-13",
+            "done": false,
+            "id": "017ea996",
+            "pomodoros": 0,
+            "title": "Book flights for March"
+        },
+        {
+            "created": "2026-12-13T13:38:12",
+            "date": "2026-12-13",
+            "done": true,
+            "doneAt": "2026-12-13T13:38:12",
+            "id": "3d09474a",
+            "pomodoros": 0,
+            "title": "Morning run"
+        },
+        {
+            "created": "2026-12-13T13:38:13",
+            "date": "2026-12-14",
+            "done": false,
+            "id": "72694631",
+            "pomodoros": 0,
+            "title": "Team planning"
+        },
+        {
+            "created": "2026-12-13T13:38:13",
+            "date": "2026-12-17",
+            "done": false,
+            "id": "013e537e",
+            "pomodoros": 0,
+            "title": "Dentist at 10:00"
+        },
+        {
+            "created": "2026-12-13T13:38:13",
+            "date": "2026-12-21",
+            "done": false,
+            "id": "fe617580",
+            "pomodoros": 0,
+            "title": "Pay rent"
+        },
+        {
+            "created": "2026-12-13T13:38:13",
+            "date": "2026-12-10",
+            "done": true,
+            "doneAt": "2026-12-13T13:38:13",
+            "id": "a83f77a9",
+            "pomodoros": 0,
+            "title": "Gym"
+        }
+    ],
+    "version": 1
+}

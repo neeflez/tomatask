@@ -32,23 +32,23 @@ jobs:
       - name: AppImage
         run: |
           mkdir -p AppDir/usr/bin AppDir/usr/share/applications AppDir/usr/share/icons/hicolor/scalable/apps
-          cp build/planer AppDir/usr/bin/
-          cp pkgbuild/planer.desktop AppDir/usr/share/applications/
-          cp src/icons/planer.svg AppDir/usr/share/icons/hicolor/scalable/apps/
+          cp build/tomatask AppDir/usr/bin/
+          cp pkgbuild/tomatask.desktop AppDir/usr/share/applications/
+          cp src/icons/tomatask.svg AppDir/usr/share/icons/hicolor/scalable/apps/
           wget -q https://github.com/linuxdeploy/linuxdeploy/releases/download/continuous/linuxdeploy-x86_64.AppImage
           wget -q https://github.com/linuxdeploy/linuxdeploy-plugin-qt/releases/download/continuous/linuxdeploy-plugin-qt-x86_64.AppImage
           chmod +x linuxdeploy*.AppImage
           export QML_SOURCES_PATHS="$PWD/src"
           export EXTRA_QT_MODULES="waylandclient"
           export EXTRA_PLATFORM_PLUGINS="libqwayland-egl.so;libqwayland-generic.so"
-          export LDAI_OUTPUT="Planer-x86_64.AppImage"
+          export LDAI_OUTPUT="Tomatask-x86_64.AppImage"
           ./linuxdeploy-x86_64.AppImage --appdir AppDir --plugin qt --output appimage
       - name: Smoke test
-        run: ./Planer-x86_64.AppImage smoke
+        run: ./Tomatask-x86_64.AppImage smoke
       - uses: actions/upload-artifact@v4
         with:
           name: linux
-          path: Planer-x86_64.AppImage
+          path: Tomatask-x86_64.AppImage
 
   windows:
     runs-on: windows-2022
@@ -64,30 +64,30 @@ jobs:
         shell: cmd
         run: |
           mkdir build && cd build
-          qmake ..\planer.pro
+          qmake ..\tomatask.pro
           nmake
       - name: Package
         shell: pwsh
         run: |
-          New-Item -ItemType Directory -Force dist\Planer | Out-Null
-          $exe = Get-ChildItem build -Recurse -Filter planer.exe | Select-Object -First 1
-          Copy-Item $exe.FullName dist\Planer\
-          windeployqt --release --qmldir src --no-translations --no-system-d3d-compiler --no-opengl-sw dist\Planer\planer.exe
-          Copy-Item LICENSE dist\Planer\LICENSE.txt
+          New-Item -ItemType Directory -Force dist\Tomatask | Out-Null
+          $exe = Get-ChildItem build -Recurse -Filter tomatask.exe | Select-Object -First 1
+          Copy-Item $exe.FullName dist\Tomatask\
+          windeployqt --release --qmldir src --no-translations --no-system-d3d-compiler --no-opengl-sw dist\Tomatask\tomatask.exe
+          Copy-Item LICENSE dist\Tomatask\LICENSE.txt
           # A GUI program returns at once in PowerShell; wait for it and check its exit code.
-          $p = Start-Process dist\Planer\planer.exe -ArgumentList smoke -Wait -PassThru
+          $p = Start-Process dist\Tomatask\tomatask.exe -ArgumentList smoke -Wait -PassThru
           if ($p.ExitCode -ne 0) { throw "smoke test failed: $($p.ExitCode)" }
-          Compress-Archive -Path dist\Planer -DestinationPath Planer-windows-x64.zip
-          & "${env:ProgramFiles(x86)}\Inno Setup 6\iscc.exe" /DSourceDir="$PWD\dist\Planer" /DVersion="${{ github.ref_type == 'tag' && github.ref_name || 'dev' }}" /O"$PWD" packaging\windows\planer.iss
+          Compress-Archive -Path dist\Tomatask -DestinationPath Tomatask-windows-x64.zip
+          & "${env:ProgramFiles(x86)}\Inno Setup 6\iscc.exe" /DSourceDir="$PWD\dist\Tomatask" /DVersion="${{ github.ref_type == 'tag' && github.ref_name || 'dev' }}" /O"$PWD" packaging\windows\tomatask.iss
       - uses: actions/upload-artifact@v4
         with:
           name: windows
           path: |
-            Planer-windows-x64.zip
-            Planer-setup-x64.exe
+            Tomatask-windows-x64.zip
+            Tomatask-setup-x64.exe
 
   macos:
-    runs-on: macos-14
+    runs-on: macos-15
     steps:
       - uses: actions/checkout@v4
       - uses: jurplel/install-qt-action@v4
@@ -96,28 +96,28 @@ jobs:
           cache: true
       - name: Icon
         run: |
-          mkdir Planer.iconset
+          mkdir Tomatask.iconset
           for s in 16 32 128 256 512; do
-            sips -z $s $s packaging/macos/icon-1024.png --out Planer.iconset/icon_${s}x${s}.png >/dev/null
-            sips -z $((s*2)) $((s*2)) packaging/macos/icon-1024.png --out Planer.iconset/icon_${s}x${s}@2x.png >/dev/null
+            sips -z $s $s packaging/macos/icon-1024.png --out Tomatask.iconset/icon_${s}x${s}.png >/dev/null
+            sips -z $((s*2)) $((s*2)) packaging/macos/icon-1024.png --out Tomatask.iconset/icon_${s}x${s}@2x.png >/dev/null
           done
-          iconutil -c icns Planer.iconset -o packaging/macos/Planer.icns
+          iconutil -c icns Tomatask.iconset -o packaging/macos/Tomatask.icns
       - name: Build
         run: |
           mkdir build && cd build
-          qmake ../planer.pro QMAKE_APPLE_DEVICE_ARCHS="x86_64 arm64"
+          qmake ../tomatask.pro QMAKE_APPLE_DEVICE_ARCHS="x86_64 arm64"
           make -j"$(sysctl -n hw.ncpu)"
       - name: Package
         run: |
           cd build
-          macdeployqt Planer.app -qmldir=../src
-          codesign --force --deep --sign - Planer.app
-          ./Planer.app/Contents/MacOS/Planer smoke
-          hdiutil create -volname Planer -srcfolder Planer.app -ov -format UDZO ../Planer-macos.dmg
+          macdeployqt Tomatask.app -qmldir=../src
+          codesign --force --deep --sign - Tomatask.app
+          ./Tomatask.app/Contents/MacOS/Tomatask smoke
+          hdiutil create -volname Tomatask -srcfolder Tomatask.app -ov -format UDZO ../Tomatask-macos.dmg
       - uses: actions/upload-artifact@v4
         with:
           name: macos
-          path: Planer-macos.dmg
+          path: Tomatask-macos.dmg
 
   release:
     if: startsWith(github.ref, 'refs/tags/v')
@@ -130,8 +130,8 @@ jobs:
       - uses: softprops/action-gh-release@v2
         with:
           files: |
-            Planer-x86_64.AppImage
-            Planer-windows-x64.zip
-            Planer-setup-x64.exe
-            Planer-macos.dmg
+            Tomatask-x86_64.AppImage
+            Tomatask-windows-x64.zip
+            Tomatask-setup-x64.exe
+            Tomatask-macos.dmg
           generate_release_notes: true

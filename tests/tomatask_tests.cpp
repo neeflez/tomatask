@@ -1,6 +1,7 @@
 #include <QDate>
 #include <QDir>
 #include <QFile>
+#include <QFileInfo>
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QSignalSpy>
@@ -8,12 +9,13 @@
 #include <QtTest>
 
 #include "cli.h"
+#include "hooks.h"
 #include "pomodoro.h"
 #include "taskstore.h"
 #include "theme.h"
 #include "translator.h"
 
-class PlanerTests : public QObject {
+class TomataskTests : public QObject {
     Q_OBJECT
 
 private slots:
@@ -129,7 +131,7 @@ private slots:
     void pomodoroCyclesThroughBreaks()
     {
         QTemporaryDir dir;
-        Pomodoro timer(dir.filePath("planer.conf"), {}, false);
+        Pomodoro timer(dir.filePath("tomatask.conf"), {}, false);
         timer.setLongEvery(2);
         timer.setTaskId("abc");
         QSignalSpy credited(&timer, &Pomodoro::focusCompleted);
@@ -148,7 +150,7 @@ private slots:
     void pomodoroSkipDoesNotCount()
     {
         QTemporaryDir dir;
-        Pomodoro timer(dir.filePath("planer.conf"), {}, false);
+        Pomodoro timer(dir.filePath("tomatask.conf"), {}, false);
         QSignalSpy credited(&timer, &Pomodoro::focusCompleted);
         timer.skip();
         QCOMPARE(timer.phase(), QString("short"));
@@ -159,7 +161,7 @@ private slots:
     void pomodoroPausesAndResets()
     {
         QTemporaryDir dir;
-        Pomodoro timer(dir.filePath("planer.conf"), {}, false);
+        Pomodoro timer(dir.filePath("tomatask.conf"), {}, false);
         timer.setFocusMinutes(10);
         QCOMPARE(timer.remaining(), 600);
         timer.start();
@@ -176,7 +178,7 @@ private slots:
     {
         QTemporaryDir dir;
         const QString state = dir.filePath("run/pomodoro.json");
-        Pomodoro timer(dir.filePath("planer.conf"), state, false);
+        Pomodoro timer(dir.filePath("tomatask.conf"), state, false);
         timer.setTaskTitle("Chapter");
         timer.start();
         QFile file(state);
@@ -185,6 +187,41 @@ private slots:
         QCOMPARE(object.value("running").toBool(), true);
         QCOMPARE(object.value("task").toString(), QString("Chapter"));
         QVERIFY(object.value("endsAt").toInteger() > 0);
+    }
+
+    void runsHookWithTheTask()
+    {
+        QTemporaryDir dir;
+        const QString out = dir.filePath("out.txt");
+        write(dir.filePath("task-done"), ("#!/bin/sh\necho \"$TOMATASK_EVENT|$TOMATASK_TASK_TITLE|$TOMATASK_TASK_DATE\" > '" + out + "'\n").toUtf8());
+        QFile::setPermissions(dir.filePath("task-done"), QFile::ReadOwner | QFile::WriteOwner | QFile::ExeOwner);
+        QVERIFY(Hooks::run("task-done", {{"id", "a1"}, {"title", "Write"}, {"date", "2026-12-13"}}, dir.path()));
+        QTRY_VERIFY(QFileInfo(out).size() > 0);
+        QFile file(out);
+        QVERIFY(file.open(QIODevice::ReadOnly));
+        QCOMPARE(file.readAll().trimmed(), QByteArray("task-done|Write|2026-12-13"));
+    }
+
+    void skipsMissingOrNonExecutableHooks()
+    {
+        QTemporaryDir dir;
+        QVERIFY(!Hooks::run("focus-done", {}, dir.path()));
+        write(dir.filePath("focus-done"), "#!/bin/sh\n");
+        QVERIFY(!Hooks::run("focus-done", {}, dir.path()));
+    }
+
+    void storeAnnouncesAddedAndDoneTasks()
+    {
+        QTemporaryDir dir;
+        TaskStore store(dir.filePath("tasks.json"));
+        QSignalSpy added(&store, &TaskStore::taskAdded);
+        QSignalSpy done(&store, &TaskStore::taskDone);
+        const QString id = store.add("Task", "2026-12-13");
+        store.toggle(id);
+        store.toggle(id);
+        QCOMPARE(added.size(), 1);
+        QCOMPARE(added.first().first().toMap().value("title").toString(), QString("Task"));
+        QCOMPARE(done.size(), 1);
     }
 
     void parsesDays()
@@ -256,5 +293,5 @@ private:
     }
 };
 
-QTEST_MAIN(PlanerTests)
-#include "planer_tests.moc"
+QTEST_MAIN(TomataskTests)
+#include "tomatask_tests.moc"

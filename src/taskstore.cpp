@@ -45,7 +45,7 @@ TaskStore::TaskStore(const QString &path, QObject *parent)
 }
 
 QString TaskStore::defaultPath() {
-    return QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation) + "/planer/tasks.json";
+    return QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation) + "/tomatask/tasks.json";
 }
 
 bool TaskStore::isDate(const QString &date) {
@@ -74,6 +74,7 @@ QString TaskStore::add(const QString &title, const QString &date) {
         {"created", QDateTime::currentDateTime().toString(Qt::ISODate)},
     });
     commit(before);
+    emit taskAdded(task(id));
     return id;
 }
 
@@ -90,6 +91,8 @@ void TaskStore::setDone(const QString &id, bool done) {
         task.remove("doneAt");
     m_tasks.replace(i, task);
     commit(before);
+    if (done)
+        emit taskDone(this->task(id));
 }
 
 void TaskStore::toggle(const QString &id) {

@@ -1,12 +1,12 @@
 [Desktop Entry]
 Type=Application
-Name=Planer
-Name[pl]=Planer
+Name=Tomatask
+Name[pl]=Tomatask
 Comment=Calendar, tasks and a pomodoro timer
 Comment[pl]=Kalendarz, zadania i pomodoro
-Exec=planer
-Icon=planer
+Exec=tomatask
+Icon=tomatask
 Terminal=false
 Categories=Utility;Office;
 Keywords=calendar;todo;tasks;pomodoro;timer;kalendarz;zadania;
-StartupWMClass=planer
+StartupWMClass=tomatask
