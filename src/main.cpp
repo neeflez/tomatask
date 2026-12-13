@@ -46,7 +46,7 @@ static QString settingsPath() {
 // Omarchy, and the system's.
 static void setUpLanguage(Translator &translator) {
     QSettings settings(settingsPath(), QSettings::IniFormat);
-    translator.setOverride(settings.value("general/language").toString());
+    translator.setOverride(settings.value("ui/language").toString());
 }
 
 int main(int argc, char *argv[]) {
@@ -126,7 +126,7 @@ int main(int argc, char *argv[]) {
     app.installTranslator(&translator);
     if (!smoke) QObject::connect(&translator, &Translator::changed, [&translator] {
         QSettings settings(settingsPath(), QSettings::IniFormat);
-        settings.setValue("general/language", translator.override());
+        settings.setValue("ui/language", translator.override());
     });
 
     const QString scratch = smoke ? QDir::tempPath() + "/tomatask-smoke-" + QString::number(app.applicationPid()) : QString();
