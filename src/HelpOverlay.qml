@@ -7,7 +7,7 @@ import QtQuick.Layouts
 Rectangle {
     id: overlay
     signal dismissed()
-    color: "#d90e0e10"
+    color: Colors.scrim
 
     readonly property var keys: [
         ["N  /  Ctrl+N", qsTr("New task")],

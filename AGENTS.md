@@ -31,18 +31,18 @@ Requirements: Qt 6.6+ (base, declarative, svg), a C++17 compiler, qmake.
 | --- | --- |
 | `src/main.cpp` | Startup, single instance, wiring C++ objects into QML, hooks, `smoke` |
 | `src/taskstore.{h,cpp}` | Tasks: add, done, rename, move, delete, undo/redo, the JSON file, watching it for outside changes |
-| `src/pomodoro.{h,cpp}` | Timer phases, settings (`tomatask.conf`), notifications, the bar state file |
+| `src/pomodoro.{h,cpp}` | Timer phases, settings (`tomatask.conf`), notifications, the bar state file and whether the bar shows it |
 | `src/cli.{h,cpp}` | `tomatask add/list/done/status` without a window |
 | `src/hooks.{h,cpp}` | Runs user scripts on events |
-| `src/theme.{h,cpp}` | Accent colour and corner radius from Omarchy (falls back to yellow, square corners) |
+| `src/theme.{h,cpp}` | Accent, light/dark and corner radius: from the Omarchy theme, or the user's own choice in Settings (`theme/*` in `tomatask.conf`) |
 | `src/translator.{h,cpp}` | Language: app setting, then Omarchy's, then the system's; JSON catalogs in `src/i18n/` |
 | `src/Main.qml` | Window, layout, every keyboard shortcut, alert banner, quit dialog |
 | `src/CalendarPanel.qml` | Month grid with dots for days that have tasks |
 | `src/TaskPanel.qml` / `src/TaskRow.qml` | The day's list, the input field, one task row |
 | `src/PomodoroPanel.qml` | Timer ring and buttons |
-| `src/SettingsDialog.qml` | Language and timer settings |
+| `src/SettingsDialog.qml` | Language, look (Omarchy theme or own mode and accent), Omarchy bar, timer |
 | `src/HelpOverlay.qml` | The `?` shortcut list |
-| `src/Colors.qml`, `src/Days.qml` | Greys; local-date helpers (always use these for dates) |
+| `src/Colors.qml`, `src/Days.qml` | Light and dark greys (never hard-code a colour, use these and `theme.accent`); local-date helpers (always use these for dates) |
 | `src/resources.qrc`, `src/qmldir` | Every QML file, icon and catalog must be listed here |
 | `tests/tomatask_tests.cpp` | Backend tests |
 

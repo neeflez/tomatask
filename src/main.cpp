@@ -29,7 +29,7 @@
 #include "theme.h"
 #include "translator.h"
 
-static const char *Version = "0.1.0";
+static const char *Version = "0.2.0";
 
 static QString socketName() {
     QString user = qEnvironmentVariable("USER");
@@ -136,6 +136,7 @@ int main(int argc, char *argv[]) {
             QFile::copy(option("--tasks"), scratch + "/tasks.json");
     }
     Theme theme;
+    theme.useSettings(smoke ? scratch + "/tomatask.conf" : settingsPath());
     TaskStore store(smoke ? scratch + "/tasks.json" : QString());
     Pomodoro pomodoro(smoke ? scratch + "/tomatask.conf" : QString(), smoke ? QString() : Pomodoro::defaultStatePath(), !smoke);
 

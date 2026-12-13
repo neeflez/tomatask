@@ -2,7 +2,7 @@
 # Builds Tomatask from a release against the system's Qt, the way Arch and
 # Omarchy expect. bin/install in the repository builds the working copy instead.
 pkgname=tomatask
-pkgver=0.1.0
+pkgver=0.2.0
 pkgrel=1
 pkgdesc='A simple calendar, to-do list and pomodoro timer in one window'
 arch=('x86_64' 'aarch64')

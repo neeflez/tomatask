@@ -27,6 +27,10 @@ class Pomodoro : public QObject {
     Q_PROPERTY(bool autoStart READ autoStart WRITE setAutoStart NOTIFY settingsChanged)
     Q_PROPERTY(bool sound READ sound WRITE setSound NOTIFY settingsChanged)
     Q_PROPERTY(bool soundAvailable READ soundAvailable CONSTANT)
+    // Whether `tomatask status` shows anything in the Omarchy bar.
+    Q_PROPERTY(bool showInBar READ showInBar WRITE setShowInBar NOTIFY settingsChanged)
+    // Whether the bar widget is set up in the user's Omarchy bar at all.
+    Q_PROPERTY(bool barWidgetInstalled READ barWidgetInstalled NOTIFY settingsChanged)
 
 public:
     // An empty statePath keeps the bar file out of tests; notify=false keeps
@@ -55,6 +59,9 @@ public:
     bool autoStart() const { return m_autoStart; }
     bool sound() const { return m_sound; }
     bool soundAvailable() const;
+    bool showInBar() const { return m_showInBar; }
+    void setShowInBar(bool on);
+    bool barWidgetInstalled() const;
     void setFocusMinutes(int minutes);
     void setShortMinutes(int minutes);
     void setLongMinutes(int minutes);
@@ -99,6 +106,6 @@ private:
     int m_cycle = 0;
     QString m_taskId, m_taskTitle;
     int m_focus = 25, m_short = 5, m_long = 15, m_every = 4;
-    bool m_autoStart = false, m_sound = false;
+    bool m_autoStart = false, m_sound = false, m_showInBar = true;
     QTimer m_timer;
 };

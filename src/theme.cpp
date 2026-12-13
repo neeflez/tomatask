@@ -73,9 +73,61 @@ QString Theme::readAccent(const QString &path) {
     return "#FFD60A";
 }
 
+bool Theme::readLight(const QString &path) {
+    QFile file(path);
+    if (!file.open(QIODevice::ReadOnly))
+        return false;
+    const QRegularExpression expression(R"re(^\s*mode\s*=\s*["']light["'])re", QRegularExpression::MultilineOption);
+    return expression.match(QString::fromUtf8(file.readAll())).hasMatch();
+}
+
+void Theme::useSettings(const QString &path) {
+    m_settings = std::make_unique<QSettings>(path, QSettings::IniFormat);
+    m_follow = m_settings->value("theme/followOmarchy", true).toBool();
+    const QColor accent(m_settings->value("theme/accent", m_customAccent).toString());
+    if (accent.isValid())
+        m_customAccent = accent.name().toUpper();
+    m_customLight = m_settings->value("theme/light", false).toBool();
+    emit changed();
+}
+
+void Theme::save() {
+    if (!m_settings)
+        return;
+    m_settings->setValue("theme/followOmarchy", m_follow);
+    m_settings->setValue("theme/accent", m_customAccent);
+    m_settings->setValue("theme/light", m_customLight);
+    m_settings->sync();
+}
+
+void Theme::setFollowOmarchy(bool on) {
+    if (on == m_follow)
+        return;
+    m_follow = on;
+    save();
+    emit changed();
+}
+
+void Theme::setCustomAccent(const QString &color) {
+    const QColor parsed(color);
+    if (!parsed.isValid() || parsed.name().toUpper() == m_customAccent)
+        return;
+    m_customAccent = parsed.name().toUpper();
+    save();
+    emit changed();
+}
+
+void Theme::setCustomLight(bool on) {
+    if (on == m_customLight)
+        return;
+    m_customLight = on;
+    save();
+    emit changed();
+}
+
 // Black or white, whichever reads on the accent (WCAG relative luminance).
 QString Theme::accentForeground() const {
-    const QColor c(m_accent);
+    const QColor c(accent());
     auto linear = [](double v) { return v <= .04045 ? v / 12.92 : std::pow((v + .055) / 1.055, 2.4); };
     const double luminance = .2126 * linear(c.redF()) + .7152 * linear(c.greenF()) + .0722 * linear(c.blueF());
     return luminance > .179 ? "black" : "white";
@@ -100,9 +152,14 @@ void Theme::reload() {
         if (QFileInfo::exists(path))
             m_watcher.addPath(path);
 
-    const auto accent = readAccent(m_directory + "/theme/colors.toml");
-    if (accent != m_accent) {
+    const QString colors = m_directory + "/theme/colors.toml";
+    const bool present = QFileInfo::exists(colors);
+    const auto accent = readAccent(colors);
+    const bool light = readLight(colors);
+    if (accent != m_accent || light != m_omarchyLight || present != m_omarchyPresent) {
         m_accent = accent;
+        m_omarchyLight = light;
+        m_omarchyPresent = present;
         emit changed();
     }
 }

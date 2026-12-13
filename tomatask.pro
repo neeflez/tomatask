@@ -3,7 +3,7 @@ QT += core gui qml quick quickcontrols2 network svg
 CONFIG += c++17 release
 TARGET = tomatask
 TEMPLATE = app
-VERSION = 0.1.0
+VERSION = 0.2.0
 
 # Native icons and names for the Windows and macOS builds.
 win32 {

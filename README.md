@@ -31,7 +31,10 @@ integrations, statistics. Tomatask does three things and stops:
   session. Pick a task with `F` and each finished session is counted on it.
 
 That's it. It opens instantly, works with the keyboard alone, keeps everything
-in one plain JSON file on your computer, and never asks you to sign in.
+in one plain JSON file on your computer, and never asks you to sign in. Dark or
+light, in the accent colour you like.
+
+<p align="center"><img src="docs/light.png" width="70%" alt="Tomatask in light mode with a red accent"></p>
 
 ## Make it yours
 
@@ -103,22 +106,24 @@ Everything works without the mouse. Press `?` in the app to see this list.
 | `,` | Settings |
 | `Q` | Quit (asks first while the timer runs) |
 
-<p align="center"><img src="docs/shortcuts.png" width="49%" alt="The shortcut overlay"> <img src="docs/settings.png" width="49%" alt="Settings: language and timer lengths"></p>
+<p align="center"><img src="docs/shortcuts.png" width="49%" alt="The shortcut overlay"> <img src="docs/settings.png" width="49%" alt="Settings: language, look, the Omarchy bar and the timer"></p>
 
 ## On Omarchy
 
 Tomatask is built the way Omarchy's own apps are (Qt Quick, one window, one
 job), and it fits in without setup:
 
-- **It follows your theme.** The accent colour comes from the current Omarchy
-  theme and changes the moment you switch themes. Corners follow Hyprland's
-  rounding.
+- **It follows your theme.** The accent colour and light or dark mode come
+  from the current Omarchy theme and change the moment you switch themes.
+  Corners follow Hyprland's rounding. Prefer your own colours? Turn off
+  *Use the Omarchy theme* in Settings (`,`).
 - **It speaks your language.** It uses the language picked in Omarchy's
   Setup > Language, then your system's.
 - **It sits in your bar.** Add this to `bar.layout` in
   `~/.config/omarchy/shell.json` (for example in `centerEnd`). It shows how
   many tasks are left today, and the countdown while the timer runs. A click
-  opens Tomatask.
+  opens Tomatask. To hide it again, untick *Show in the Omarchy bar* in
+  Settings; no need to edit the file.
 
 ```json
 { "id": "tomatask", "type": "command", "exec": "tomatask status", "onClick": "tomatask", "interval": 1 }

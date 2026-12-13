@@ -109,5 +109,16 @@
   "Automatic": "Automatycznie",
   "Settings": "Ustawienia",
   "Settings (,)": "Ustawienia (,)",
-  "Usage:\n  tomatask                      open the window\n  tomatask add <text> [--date <day>]\n  tomatask list [--date <day> | --all] [--json]\n  tomatask done <id>\n  tomatask status               one line of JSON for the Omarchy bar\n  tomatask smoke [--screenshot <png>] [--tasks <json>] [--lang <code>]\n\n<day> is today, tomorrow, none or yyyy-MM-dd (default: today).": "Użycie:\n  tomatask                      otwiera okno\n  tomatask add <tekst> [--date <dzień>]\n  tomatask list [--date <dzień> | --all] [--json]\n  tomatask done <id>\n  tomatask status               jedna linia JSON dla paska Omarchy\n  tomatask smoke [--screenshot <png>] [--tasks <json>] [--lang <kod>]\n\n<dzień> to today/dziś, tomorrow/jutro, none albo rrrr-MM-dd (domyślnie dziś)."
+  "Usage:\n  tomatask                      open the window\n  tomatask add <text> [--date <day>]\n  tomatask list [--date <day> | --all] [--json]\n  tomatask done <id>\n  tomatask status               one line of JSON for the Omarchy bar\n  tomatask smoke [--screenshot <png>] [--tasks <json>] [--lang <code>]\n\n<day> is today, tomorrow, none or yyyy-MM-dd (default: today).": "Użycie:\n  tomatask                      otwiera okno\n  tomatask add <tekst> [--date <dzień>]\n  tomatask list [--date <dzień> | --all] [--json]\n  tomatask done <id>\n  tomatask status               jedna linia JSON dla paska Omarchy\n  tomatask smoke [--screenshot <png>] [--tasks <json>] [--lang <kod>]\n\n<dzień> to today/dziś, tomorrow/jutro, none albo rrrr-MM-dd (domyślnie dziś).",
+  "Look": "Wygląd",
+  "Mode": "Tryb",
+  "Dark": "Ciemny",
+  "Light": "Jasny",
+  "Accent": "Kolor akcentu",
+  "Use the Omarchy theme": "Używaj motywu Omarchy",
+  "Colours follow your Omarchy theme. Turn this off to pick your own.": "Kolory idą za motywem Omarchy. Wyłącz to, żeby wybrać własne.",
+  "Omarchy bar": "Pasek Omarchy",
+  "Show in the Omarchy bar": "Pokazuj w pasku Omarchy",
+  "The widget is not on your bar yet: the README shows the one line to add to shell.json.": "Widżetu nie ma jeszcze w pasku: README pokazuje jedną linię do dodania w shell.json.",
+  "Timer": "Timer"
 }

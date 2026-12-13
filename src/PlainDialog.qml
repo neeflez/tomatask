@@ -10,7 +10,7 @@ Dialog {
     anchors.centerIn: parent
     modal: true
     padding: 24
-    Material.theme: Material.Dark
+    Material.theme: theme.light ? Material.Light : Material.Dark
     Material.accent: theme.accent
     Material.roundedScale: theme.radius
 
@@ -34,5 +34,5 @@ Dialog {
         topPadding: 0
         background: null
     }
-    Overlay.modal: Rectangle { color: "#b30a0a0c" }
+    Overlay.modal: Rectangle { color: Colors.scrim }
 }

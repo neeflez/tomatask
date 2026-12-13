@@ -8,6 +8,8 @@
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
+#include <QSettings>
+#include <QStandardPaths>
 #include <QTextStream>
 
 #include "hooks.h"
@@ -56,6 +58,13 @@ int usage() {
 }
 
 int status() {
+    // Turned off in the settings: print nothing, and the Omarchy bar hides
+    // the widget, so nobody has to edit the bar layout.
+    const QSettings settings(QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation) + "/tomatask/tomatask.conf",
+                             QSettings::IniFormat);
+    if (!settings.value("bar/show", true).toBool())
+        return 0;
+
     TaskStore store;
     const QString today = QDate::currentDate().toString(Qt::ISODate);
     int open = 0;

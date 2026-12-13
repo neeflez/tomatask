@@ -252,6 +252,50 @@ private slots:
         QCOMPARE(theme.accentForeground(), QString("white"));
     }
 
+    void themeCanIgnoreOmarchy()
+    {
+        QTemporaryDir dir;
+        QDir(dir.path()).mkpath("theme");
+        write(dir.path() + "/theme/colors.toml", "mode = \"light\"\naccent = \"#112233\"\n");
+        Theme theme(dir.path());
+        theme.useSettings(dir.filePath("tomatask.conf"));
+        QVERIFY(theme.omarchy());
+        QCOMPARE(theme.accent(), QString("#112233"));
+        QVERIFY(theme.light());
+
+        theme.setFollowOmarchy(false);
+        theme.setCustomAccent("#e5484d");
+        QCOMPARE(theme.accent(), QString("#E5484D"));
+        QVERIFY(!theme.light());
+
+        Theme again(dir.path());
+        again.useSettings(dir.filePath("tomatask.conf"));
+        QVERIFY(!again.followOmarchy());
+        QCOMPARE(again.accent(), QString("#E5484D"));
+    }
+
+    void themeWithoutOmarchyUsesOwnChoice()
+    {
+        QTemporaryDir dir;
+        Theme theme(dir.path());
+        theme.useSettings(dir.filePath("tomatask.conf"));
+        QVERIFY(!theme.omarchy());
+        theme.setCustomLight(true);
+        QVERIFY(theme.light());
+    }
+
+    void pomodoroRemembersBarVisibility()
+    {
+        QTemporaryDir dir;
+        {
+            Pomodoro timer(dir.filePath("tomatask.conf"), {}, false);
+            QVERIFY(timer.showInBar());
+            timer.setShowInBar(false);
+        }
+        Pomodoro again(dir.filePath("tomatask.conf"), {}, false);
+        QVERIFY(!again.showInBar());
+    }
+
     void translatorUsesFallbackWithoutOmarchyLanguage()
     {
         QTemporaryDir dir;

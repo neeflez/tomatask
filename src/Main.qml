@@ -13,7 +13,7 @@ ApplicationWindow {
     title: "Tomatask"
     color: Colors.window
 
-    Material.theme: Material.Dark
+    Material.theme: theme.light ? Material.Light : Material.Dark
     Material.accent: theme.accent
     Material.roundedScale: theme.radius
 

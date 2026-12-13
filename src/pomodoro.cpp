@@ -28,6 +28,7 @@ Pomodoro::Pomodoro(const QString &settingsPath, const QString &statePath, bool n
     m_every = qBound(2, m_settings.value("timer/every", 4).toInt(), 12);
     m_autoStart = m_settings.value("timer/autoStart", false).toBool();
     m_sound = m_settings.value("timer/sound", false).toBool();
+    m_showInBar = m_settings.value("bar/show", true).toBool();
 
     m_timer.setInterval(250);
     connect(&m_timer, &QTimer::timeout, this, &Pomodoro::onTick);
@@ -213,6 +214,7 @@ void Pomodoro::saveSettings() {
     m_settings.setValue("timer/every", m_every);
     m_settings.setValue("timer/autoStart", m_autoStart);
     m_settings.setValue("timer/sound", m_sound);
+    m_settings.setValue("bar/show", m_showInBar);
     m_settings.sync();
     if (!m_running)
         writeState();
@@ -243,6 +245,16 @@ void Pomodoro::setLongEvery(int count) {
 
 void Pomodoro::setAutoStart(bool on) {
     if (on != m_autoStart) { m_autoStart = on; saveSettings(); }
+}
+
+void Pomodoro::setShowInBar(bool on) {
+    if (on != m_showInBar) { m_showInBar = on; saveSettings(); }
+}
+
+// Read-only look at the Omarchy bar layout: Tomatask never edits it.
+bool Pomodoro::barWidgetInstalled() const {
+    QFile file(QDir::homePath() + "/.config/omarchy/shell.json");
+    return file.open(QIODevice::ReadOnly) && file.readAll().contains("tomatask status");
 }
 
 void Pomodoro::setSound(bool on) {

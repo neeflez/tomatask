@@ -124,14 +124,14 @@ Rectangle {
             Layout.fillWidth: true
             implicitHeight: errorText.implicitHeight + 20
             radius: Math.min(4, theme.radius)
-            color: "#3a1d1d"
+            color: Colors.errorBack
             Label {
                 id: errorText
                 anchors.fill: parent
                 anchors.margins: 10
                 wrapMode: Text.Wrap
                 text: backend.error
-                color: "#ffb4b4"
+                color: Colors.errorText
             }
         }
 
