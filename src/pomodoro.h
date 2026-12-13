@@ -26,6 +26,7 @@ class Pomodoro : public QObject {
     Q_PROPERTY(int longEvery READ longEvery WRITE setLongEvery NOTIFY settingsChanged)
     Q_PROPERTY(bool autoStart READ autoStart WRITE setAutoStart NOTIFY settingsChanged)
     Q_PROPERTY(bool sound READ sound WRITE setSound NOTIFY settingsChanged)
+    Q_PROPERTY(bool soundAvailable READ soundAvailable CONSTANT)
 
 public:
     // An empty statePath keeps the bar file out of tests; notify=false keeps
@@ -53,6 +54,7 @@ public:
     int longEvery() const { return m_every; }
     bool autoStart() const { return m_autoStart; }
     bool sound() const { return m_sound; }
+    bool soundAvailable() const;
     void setFocusMinutes(int minutes);
     void setShortMinutes(int minutes);
     void setLongMinutes(int minutes);
@@ -74,12 +76,15 @@ signals:
     void tick();
     void settingsChanged();
     void focusCompleted(const QString &taskId);
+    // A phase ended; the window shows it, and takes the user's attention
+    // itself where there is no notification daemon to do it.
+    void alert(const QString &title, const QString &body, bool desktopNotified);
 
 private:
     void advance(bool counted);
     void onTick();
     void writeState() const;
-    void notifyDesktop(const QString &title, const QString &body) const;
+    void notifyDesktop(const QString &title, const QString &body);
     void saveSettings();
     int minutesFor(const QString &phase) const;
 

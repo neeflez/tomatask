@@ -81,6 +81,27 @@ QLocale Translator::formatLocale(const QString &language) {
     return QLocale(language);
 }
 
+void Translator::setOverride(const QString &code) {
+    static const QRegularExpression valid("^([a-z]{2,3}(-[A-Za-z]{2})?)?$");
+    if (code == m_override || !valid.match(code).hasMatch())
+        return;
+    m_override = code;
+    const QString before = m_language;
+    reload();
+    if (m_language == before)
+        emit changed();
+}
+
+// The system's language as an Omarchy registry code: pl_PL becomes pl,
+// pt_BR stays regional as pt-BR, since catalogs fall back from one to the other.
+QString Translator::systemLanguage() {
+    const QString name = QLocale::system().name();
+    const QString base = name.section('_', 0, 0);
+    if (base == "pt" || base == "zh" || base == "es")
+        return name.contains('_') ? base + "-" + name.section('_', 1, 1) : base;
+    return base.isEmpty() || base == "C" ? QString("en") : base;
+}
+
 QString Translator::translate(const char *, const char *sourceText, const char *, int n) const {
     // A null string tells Qt there is no translation, so it shows the English.
     const QJsonValue value = m_strings.value(QString::fromUtf8(sourceText));
@@ -108,7 +129,7 @@ void Translator::reload() {
         m_watcher.addPath(m_languageFile);
 
     // Catalogs are compiled in, so only a different language needs a reload.
-    const QString language = readLanguage(m_languageFile, m_fallbackLanguage);
+    const QString language = !m_override.isEmpty() ? m_override : readLanguage(m_languageFile, m_fallbackLanguage);
     if (language == m_language)
         return;
 

@@ -16,6 +16,8 @@
 class Translator : public QTranslator {
     Q_OBJECT
     Q_PROPERTY(QString language READ language NOTIFY changed)
+    // A language picked in Planer itself; empty follows Omarchy, then the system.
+    Q_PROPERTY(QString override READ override WRITE setOverride NOTIFY changed)
 
 public:
     // fallbackLanguage is used while no language is picked in Omarchy.
@@ -23,6 +25,9 @@ public:
                         QObject *parent = nullptr, const QString &fallbackLanguage = "en");
 
     QString language() const { return m_language; }
+    QString override() const { return m_override; }
+    void setOverride(const QString &code);
+    static QString systemLanguage();
     bool isEmpty() const override { return m_strings.isEmpty(); }
     QString translate(const char *context, const char *sourceText, const char *disambiguation = nullptr,
                       int n = -1) const override;
@@ -40,6 +45,7 @@ private:
     QString m_languageFile;
     QString m_catalogDirectory;
     QString m_fallbackLanguage;
+    QString m_override;
     QString m_language;
     QHash<QString, QJsonValue> m_strings;
     QFileSystemWatcher m_watcher;

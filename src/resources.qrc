@@ -14,5 +14,14 @@
         <file alias="PlainDialog.qml">PlainDialog.qml</file>
         <file alias="i18n/en.json">i18n/en.json</file>
         <file alias="i18n/pl.json">i18n/pl.json</file>
+        <file alias="icons/chevron-left.svg">icons/chevron-left.svg</file>
+        <file alias="icons/chevron-right.svg">icons/chevron-right.svg</file>
+        <file alias="icons/later.svg">icons/later.svg</file>
+        <file alias="icons/planer.svg">icons/planer.svg</file>
+        <file alias="icons/reset.svg">icons/reset.svg</file>
+        <file alias="icons/settings.svg">icons/settings.svg</file>
+        <file alias="icons/skip.svg">icons/skip.svg</file>
+        <file alias="icons/target.svg">icons/target.svg</file>
+        <file alias="icons/trash.svg">icons/trash.svg</file>
     </qresource>
 </RCC>

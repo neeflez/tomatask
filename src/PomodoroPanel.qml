@@ -24,8 +24,8 @@ Rectangle {
         anchors.top: parent.top
         anchors.right: parent.right
         anchors.margins: 8
-        glyph: ""
-        tip: qsTr("Timer settings (,)")
+        icon.source: "qrc:/icons/settings.svg"
+        tip: qsTr("Settings (,)")
         onClicked: panel.openSettings()
     }
 
@@ -83,7 +83,8 @@ Rectangle {
                 Text {
                     anchors.horizontalCenter: parent.horizontalCenter
                     text: panel.clock(timer.remaining)
-                    font.family: Colors.mono
+                    font.features: { "tnum": 1 }
+                    font.weight: Font.Light
                     font.pixelSize: Math.max(28, Math.round(dial.size * 0.2))
                     color: timer.running ? Colors.text : Colors.muted
                 }
@@ -136,8 +137,8 @@ Rectangle {
                 }
                 onClicked: timer.toggle()
             }
-            IconButton { glyph: ""; tip: qsTr("Reset (R)"); onClicked: timer.reset() }
-            IconButton { glyph: ""; tip: qsTr("Skip to next (S)"); onClicked: timer.skip() }
+            IconButton { icon.source: "qrc:/icons/reset.svg"; tip: qsTr("Reset (R)"); onClicked: timer.reset() }
+            IconButton { icon.source: "qrc:/icons/skip.svg"; tip: qsTr("Skip to next (S)"); onClicked: timer.skip() }
         }
 
         Label {

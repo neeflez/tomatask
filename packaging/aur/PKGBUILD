@@ -1,0 +1,33 @@
+# Maintainer: Miłosz Polinceusz
+# Builds Planer from a release against the system's Qt, the way Arch and
+# Omarchy expect. bin/install in the repository builds the working copy instead.
+pkgname=planer
+pkgver=0.1.0
+pkgrel=1
+pkgdesc='A simple calendar, to-do list and pomodoro timer in one window'
+arch=('x86_64' 'aarch64')
+url='https://github.com/neeflez/planer'
+license=('MIT')
+depends=('qt6-base' 'qt6-declarative' 'qt6-svg' 'qt6-wayland' 'libnotify')
+optdepends=('pipewire: sound at the end of a session')
+makedepends=('gcc' 'make')
+source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
+sha256sums=('SKIP')
+
+build() {
+  cd "$pkgname-$pkgver"
+  ./bin/build
+}
+
+check() {
+  cd "$pkgname-$pkgver"
+  ./bin/test
+}
+
+package() {
+  cd "$pkgname-$pkgver"
+  install -Dm755 build/planer "$pkgdir/usr/bin/planer"
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  install -Dm644 src/icons/planer.svg "$pkgdir/usr/share/icons/hicolor/scalable/apps/planer.svg"
+  install -Dm644 pkgbuild/planer.desktop "$pkgdir/usr/share/applications/planer.desktop"
+}

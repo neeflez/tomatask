@@ -10,5 +10,4 @@ QtObject {
     readonly property color text: "#ececf1"
     readonly property color muted: "#8e8e99"
     readonly property color faint: "#55555f"
-    readonly property string mono: "JetBrainsMono Nerd Font"
 }

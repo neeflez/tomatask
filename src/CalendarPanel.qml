@@ -27,7 +27,7 @@ Rectangle {
 
         RowLayout {
             Layout.fillWidth: true
-            IconButton { glyph: ""; tip: qsTr("Previous month (PgUp)"); onClicked: panel.picked(Days.addMonths(panel.selected, -1)) }
+            IconButton { icon.source: "qrc:/icons/chevron-left.svg"; tip: qsTr("Previous month (PgUp)"); onClicked: panel.picked(Days.addMonths(panel.selected, -1)) }
             Label {
                 Layout.fillWidth: true
                 horizontalAlignment: Text.AlignHCenter
@@ -36,7 +36,7 @@ Rectangle {
                 color: Colors.text
                 text: translator.language, Days.capital(Qt.locale().standaloneMonthName(panel.viewMonth, Locale.LongFormat)) + " " + panel.viewYear
             }
-            IconButton { glyph: ""; tip: qsTr("Next month (PgDn)"); onClicked: panel.picked(Days.addMonths(panel.selected, 1)) }
+            IconButton { icon.source: "qrc:/icons/chevron-right.svg"; tip: qsTr("Next month (PgDn)"); onClicked: panel.picked(Days.addMonths(panel.selected, 1)) }
         }
 
         DayOfWeekRow {

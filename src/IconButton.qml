@@ -2,24 +2,21 @@ import QtQuick
 import QtQuick.Controls
 import QtQuick.Controls.Material
 
-// A flat button showing one Nerd Font glyph, with its meaning as a tooltip.
+// A flat button with one of the app's own SVG icons, tinted to the text
+// colour, and its meaning as a tooltip. The icons are compiled in, so they
+// look the same on every system, with or without Nerd Fonts.
 ToolButton {
     id: control
-    property string glyph
     property string tip
     property color tint: Colors.muted
 
     implicitWidth: 34
     implicitHeight: 34
     focusPolicy: Qt.NoFocus
-    contentItem: Text {
-        text: control.glyph
-        font.family: Colors.mono
-        font.pixelSize: 15
-        color: control.hovered ? Colors.text : control.tint
-        horizontalAlignment: Text.AlignHCenter
-        verticalAlignment: Text.AlignVCenter
-    }
+    display: AbstractButton.IconOnly
+    icon.width: 17
+    icon.height: 17
+    icon.color: hovered ? Colors.text : tint
     background: Rectangle {
         radius: Math.min(4, theme.radius)
         color: control.hovered ? Colors.raised : "transparent"

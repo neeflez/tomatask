@@ -179,14 +179,30 @@ void Pomodoro::writeState() const {
     }
 }
 
-void Pomodoro::notifyDesktop(const QString &title, const QString &body) const {
+namespace {
+const char *Chime = "/usr/share/sounds/freedesktop/stereo/complete.oga";
+
+QString player() {
+    for (const char *name : {"pw-play", "paplay"}) {
+        const QString path = QStandardPaths::findExecutable(name);
+        if (!path.isEmpty())
+            return path;
+    }
+    return {};
+}
+}
+
+bool Pomodoro::soundAvailable() const { return QFile::exists(Chime) && !player().isEmpty(); }
+
+void Pomodoro::notifyDesktop(const QString &title, const QString &body) {
     if (!m_notify)
         return;
-    QProcess::startDetached("notify-send", {"-a", "Planer", "-i", "planer", title, body});
+    const QString notifySend = QStandardPaths::findExecutable("notify-send");
+    const bool notified = !notifySend.isEmpty() && QProcess::startDetached(notifySend, {"-a", "Planer", "-i", "planer", title, body});
     // Off by default: sound is opt-in, never a surprise.
-    const QString chime = "/usr/share/sounds/freedesktop/stereo/complete.oga";
-    if (m_sound && QFile::exists(chime))
-        QProcess::startDetached("pw-play", {chime});
+    if (m_sound && soundAvailable())
+        QProcess::startDetached(player(), {Chime});
+    emit alert(title, body, notified);
 }
 
 void Pomodoro::saveSettings() {

@@ -67,12 +67,24 @@ Rectangle {
             color: Colors.muted
         }
 
-        Text {
+        Row {
             visible: row.task.pomodoros > 0 || (row.timed && !(row.showTools && !row.editing))
-            text: "" + (row.task.pomodoros > 0 ? " " + row.task.pomodoros : "")
-            font.family: Colors.mono
-            font.pixelSize: 13
-            color: row.timed ? theme.accent : Colors.muted
+            spacing: 5
+            readonly property color tone: row.timed ? theme.accent : Colors.muted
+            Rectangle {
+                anchors.verticalCenter: parent.verticalCenter
+                width: 12; height: 12; radius: 6
+                color: "transparent"
+                border.width: 1.5
+                border.color: parent.tone
+                Rectangle { anchors.centerIn: parent; width: 4; height: 4; radius: 2; color: parent.border.color }
+            }
+            Label {
+                visible: row.task.pomodoros > 0
+                text: row.task.pomodoros
+                font.pixelSize: 13
+                color: parent.tone
+            }
             ToolTip.visible: pomHover.hovered
             ToolTip.text: qsTr("%n pomodoro(s) done", "", row.task.pomodoros)
             HoverHandler { id: pomHover }
@@ -82,18 +94,18 @@ Rectangle {
             visible: row.showTools && !row.editing
             spacing: 0
             IconButton {
-                glyph: ""
+                icon.source: "qrc:/icons/target.svg"
                 tint: row.timed ? theme.accent : Colors.muted
                 tip: qsTr("Work on this with the timer (F)")
                 onClicked: { row.selectRequested(); timer.taskId = row.task.id; timer.taskTitle = row.task.title }
             }
             IconButton {
-                glyph: ""
+                icon.source: "qrc:/icons/later.svg"
                 tip: row.late ? qsTr("Move to today (M)") : qsTr("Move to the next day (M)")
                 onClicked: { row.selectRequested(); row.postponeRequested() }
             }
             IconButton {
-                glyph: ""
+                icon.source: "qrc:/icons/trash.svg"
                 tip: qsTr("Delete (D)")
                 onClicked: backend.remove(row.task.id)
             }

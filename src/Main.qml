@@ -44,6 +44,16 @@ ApplicationWindow {
         target: timer
         function onFocusCompleted(taskId) { if (taskId) backend.addPomodoro(taskId) }
     }
+    // A finished phase shows in the window too, and the window asks for
+    // attention where no notification daemon did.
+    Connections {
+        target: timer
+        function onAlert(title, body, desktopNotified) {
+            banner.show(title, body)
+            win.alert(0)
+            if (!desktopNotified) { win.show(); win.raise(); win.requestActivate() }
+        }
+    }
     // Keep the bar's task title right when the task is renamed or removed.
     Connections {
         target: backend
@@ -130,6 +140,29 @@ ApplicationWindow {
                 onDone: win.leaveInput()
                 onTodayRequested: win.select(Days.today())
             }
+        }
+
+        Rectangle {
+            id: banner
+            function show(title, body) { bannerTitle.text = title; bannerBody.text = body; visible = true; hide.restart() }
+            visible: false
+            z: 10
+            anchors.horizontalCenter: parent.horizontalCenter
+            anchors.top: parent.top
+            anchors.topMargin: 12
+            width: bannerRow.implicitWidth + 36
+            height: 52
+            radius: Math.min(8, theme.radius)
+            color: theme.accent
+            Row {
+                id: bannerRow
+                anchors.centerIn: parent
+                spacing: 10
+                Label { id: bannerTitle; font.weight: Font.DemiBold; font.pixelSize: 15; color: theme.accentForeground }
+                Label { id: bannerBody; font.pixelSize: 15; color: theme.accentForeground }
+            }
+            Timer { id: hide; interval: 10000; onTriggered: banner.visible = false }
+            TapHandler { onTapped: banner.visible = false }
         }
 
         HelpOverlay {

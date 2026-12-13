@@ -48,7 +48,6 @@
   "Focus": "Skupienie",
   "Short break": "Krótka przerwa",
   "Long break": "Długa przerwa",
-  "Timer settings (,)": "Ustawienia timera (,)",
   "paused": "pauza",
   "No task picked: select one and press F": "Bez zadania: wybierz jedno i naciśnij F",
   "Pause": "Pauza",
@@ -76,7 +75,6 @@
   "Previous / next month": "Poprzedni / następny miesiąc",
   "Start / pause the timer": "Start / pauza timera",
   "Reset / skip the timer": "Timer od nowa / pomiń",
-  "Timer settings": "Ustawienia timera",
   "This help": "Ta pomoc",
   "Quit": "Zamknij",
   "Focus (minutes)": "Skupienie (minuty)",
@@ -107,5 +105,9 @@
   "Added %1": "Dodano %1",
   "No task with that id.": "Nie ma zadania o takim id.",
   "Unknown command: %1": "Nieznana komenda: %1",
-  "Usage:\n  planer                      open the window\n  planer add <text> [--date <day>]\n  planer list [--date <day>] [--json]\n  planer done <id>\n  planer status               one line of JSON for the Omarchy bar\n\n<day> is today, tomorrow, none or yyyy-MM-dd (default: today).": "Użycie:\n  planer                      otwiera okno\n  planer add <tekst> [--date <dzień>]\n  planer list [--date <dzień>] [--json]\n  planer done <id>\n  planer status               jedna linia JSON dla paska Omarchy\n\n<dzień> to today/dziś, tomorrow/jutro, none albo rrrr-MM-dd (domyślnie dziś)."
+  "Usage:\n  planer                      open the window\n  planer add <text> [--date <day>]\n  planer list [--date <day>] [--json]\n  planer done <id>\n  planer status               one line of JSON for the Omarchy bar\n\n<day> is today, tomorrow, none or yyyy-MM-dd (default: today).": "Użycie:\n  planer                      otwiera okno\n  planer add <tekst> [--date <dzień>]\n  planer list [--date <dzień>] [--json]\n  planer done <id>\n  planer status               jedna linia JSON dla paska Omarchy\n\n<dzień> to today/dziś, tomorrow/jutro, none albo rrrr-MM-dd (domyślnie dziś).",
+  "Language": "Język",
+  "Automatic": "Automatycznie",
+  "Settings": "Ustawienia",
+  "Settings (,)": "Ustawienia (,)"
 }

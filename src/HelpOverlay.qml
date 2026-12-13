@@ -25,7 +25,7 @@ Rectangle {
         ["T", qsTr("Today")],
         ["Space", qsTr("Start / pause the timer")],
         ["R  /  S", qsTr("Reset / skip the timer")],
-        [",", qsTr("Timer settings")],
+        [",", qsTr("Settings")],
         ["?", qsTr("This help")],
         ["Q", qsTr("Quit")],
     ]
@@ -53,7 +53,7 @@ Rectangle {
                     required property int index
                     readonly property var pair: overlay.keys[Math.floor(index / 2)]
                     text: (translator.language, pair[index % 2])
-                    font.family: index % 2 === 0 ? Colors.mono : font.family
+                    font.weight: index % 2 === 0 ? Font.DemiBold : Font.Normal
                     font.pixelSize: 14
                     color: index % 2 === 0 ? theme.accent : Colors.text
                     Layout.fillWidth: index % 2 === 1
