@@ -1,0 +1,9 @@
+{
+  "%n pomodoro(s) done": { "one": "%n pomodoro done", "other": "%n pomodoros done" },
+  "in %n day(s)": { "one": "in %n day", "other": "in %n days" },
+  "%n day(s) ago": { "one": "%n day ago", "other": "%n days ago" },
+  "%n to do": { "one": "%n to do", "other": "%n to do" },
+  "%n done": { "one": "%n done", "other": "%n done" },
+  "Today: %n pomodoro(s)": { "one": "Today: %n pomodoro", "other": "Today: %n pomodoros" },
+  "%n open task(s) for today": { "one": "%n open task for today", "other": "%n open tasks for today" }
+}

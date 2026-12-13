@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Planer
+Name[pl]=Planer
+Comment=Calendar, tasks and a pomodoro timer
+Comment[pl]=Kalendarz, zadania i pomodoro
+Exec=planer
+Icon=planer
+Terminal=false
+Categories=Utility;Office;
+Keywords=calendar;todo;tasks;pomodoro;timer;kalendarz;zadania;
+StartupWMClass=planer

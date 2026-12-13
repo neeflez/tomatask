@@ -1,0 +1,10 @@
+singleton Colors 1.0 Colors.qml
+singleton Days 1.0 Days.qml
+CalendarPanel 1.0 CalendarPanel.qml
+PomodoroPanel 1.0 PomodoroPanel.qml
+TaskPanel 1.0 TaskPanel.qml
+TaskRow 1.0 TaskRow.qml
+HelpOverlay 1.0 HelpOverlay.qml
+SettingsDialog 1.0 SettingsDialog.qml
+IconButton 1.0 IconButton.qml
+PlainDialog 1.0 PlainDialog.qml

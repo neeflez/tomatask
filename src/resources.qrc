@@ -1,0 +1,18 @@
+<RCC>
+    <qresource prefix="/">
+        <file alias="Main.qml">Main.qml</file>
+        <file alias="qmldir">qmldir</file>
+        <file alias="Colors.qml">Colors.qml</file>
+        <file alias="Days.qml">Days.qml</file>
+        <file alias="CalendarPanel.qml">CalendarPanel.qml</file>
+        <file alias="PomodoroPanel.qml">PomodoroPanel.qml</file>
+        <file alias="TaskPanel.qml">TaskPanel.qml</file>
+        <file alias="TaskRow.qml">TaskRow.qml</file>
+        <file alias="HelpOverlay.qml">HelpOverlay.qml</file>
+        <file alias="SettingsDialog.qml">SettingsDialog.qml</file>
+        <file alias="IconButton.qml">IconButton.qml</file>
+        <file alias="PlainDialog.qml">PlainDialog.qml</file>
+        <file alias="i18n/en.json">i18n/en.json</file>
+        <file alias="i18n/pl.json">i18n/pl.json</file>
+    </qresource>
+</RCC>

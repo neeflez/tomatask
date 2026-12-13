@@ -1,0 +1,24 @@
+pkgname=planer
+pkgver=0.1.0
+pkgrel=1
+pkgdesc='Calendar, tasks and a pomodoro timer in one window'
+arch=('x86_64' 'aarch64')
+license=('MIT')
+depends=('qt6-base' 'qt6-declarative' 'qt6-wayland' 'libnotify')
+optdepends=('pipewire: sound at the end of a session')
+makedepends=('gcc' 'make')
+source=()
+sha256sums=()
+
+build() {
+  cd "$startdir/.."
+  ./bin/build
+}
+
+package() {
+  cd "$startdir/.."
+  install -Dm755 build/planer "$pkgdir/usr/bin/planer"
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  install -Dm644 "$startdir/planer.svg" "$pkgdir/usr/share/icons/hicolor/scalable/apps/planer.svg"
+  install -Dm644 "$startdir/planer.desktop" "$pkgdir/usr/share/applications/planer.desktop"
+}
