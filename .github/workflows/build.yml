@@ -39,12 +39,19 @@ jobs:
           wget -q https://github.com/linuxdeploy/linuxdeploy-plugin-qt/releases/download/continuous/linuxdeploy-plugin-qt-x86_64.AppImage
           chmod +x linuxdeploy*.AppImage
           export QML_SOURCES_PATHS="$PWD/src"
-          export EXTRA_QT_MODULES="waylandclient"
-          export EXTRA_PLATFORM_PLUGINS="libqwayland-egl.so;libqwayland-generic.so"
-          export LDAI_OUTPUT="Tomatask-x86_64.AppImage"
-          ./linuxdeploy-x86_64.AppImage --appdir AppDir --plugin qt --output appimage
+          export EXTRA_PLATFORM_PLUGINS="libqwayland-egl.so;libqwayland-generic.so;libqoffscreen.so"
+          ./linuxdeploy-x86_64.AppImage --appdir AppDir --plugin qt
+          # linuxdeploy leaves out the Wayland EGL buffer integration, without
+          # which the window cannot draw on Wayland; add it with its libraries.
+          cp -r "$QT_ROOT_DIR/plugins/wayland-graphics-integration-client" AppDir/usr/plugins/
+          deps=""
+          for f in AppDir/usr/plugins/wayland-graphics-integration-client/*.so; do deps="$deps --deploy-deps-only $f"; done
+          LDAI_OUTPUT="Tomatask-x86_64.AppImage" ./linuxdeploy-x86_64.AppImage --appdir AppDir $deps --output appimage
       - name: Smoke test
-        run: ./Tomatask-x86_64.AppImage smoke
+        run: |
+          ./Tomatask-x86_64.AppImage --appimage-extract >/dev/null
+          ls squashfs-root/usr/plugins/wayland-graphics-integration-client squashfs-root/usr/plugins/platforms
+          QT_PLUGIN_PATH= LD_LIBRARY_PATH= squashfs-root/AppRun smoke
       - uses: actions/upload-artifact@v4
         with:
           name: linux
